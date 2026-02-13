@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumbar MRI Dataset Browser</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Machine Learning • Medical Imaging</p>
+        <h1>Lumbar MRI Dataset Browser</h1>
+        <p>
+          Explore public lumbar-spine MRI datasets, compare metadata, and preview
+          sample images from one homepage.
+        </p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel filters" aria-label="Dataset filters">
+        <h2>Filters</h2>
+
+        <label for="searchInput">Search datasets</label>
+        <input id="searchInput" type="search" placeholder="Name, modality, tags..." />
+
+        <label for="modalitySelect">Modality</label>
+        <select id="modalitySelect">
+          <option value="all">All modalities</option>
+          <option value="T1">T1</option>
+          <option value="T2">T2</option>
+          <option value="STIR">STIR</option>
+          <option value="Mixed">Mixed</option>
+        </select>
+
+        <label for="licenseSelect">License</label>
+        <select id="licenseSelect">
+          <option value="all">All licenses</option>
+          <option value="CC-BY">CC-BY</option>
+          <option value="CC-BY-NC">CC-BY-NC</option>
+          <option value="Open">Open / Public</option>
+          <option value="Restricted">Restricted</option>
+        </select>
+
+        <label for="minSubjects">Minimum subjects</label>
+        <input id="minSubjects" type="range" min="0" max="1500" value="0" step="50" />
+        <output id="minSubjectsValue" for="minSubjects">0</output>
+      </aside>
+
+      <section class="panel content">
+        <div class="content__toolbar">
+          <h2>Datasets</h2>
+          <p id="resultCount" aria-live="polite"></p>
+        </div>
+        <div id="datasetGrid" class="dataset-grid"></div>
+      </section>
+    </main>
+
+    <dialog id="viewerModal">
+      <article class="modal-body">
+        <button id="closeModal" class="icon-btn" aria-label="Close preview">✕</button>
+        <img id="modalImage" alt="Selected MRI sample" />
+        <h3 id="modalTitle"></h3>
+        <p id="modalMeta"></p>
+      </article>
+    </dialog>
+
+    <template id="datasetCardTemplate">
+      <article class="card">
+        <img class="card__image" alt="Dataset sample" />
+        <div class="card__body">
+          <h3 class="card__title"></h3>
+          <p class="card__description"></p>
+          <ul class="meta-list"></ul>
+          <div class="tags"></div>
+          <div class="card__actions">
+            <a class="btn btn--ghost" target="_blank" rel="noopener noreferrer">Dataset page</a>
+            <button class="btn btn--primary" type="button">Preview</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
